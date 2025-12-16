@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой простой сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: #4a5568;
+            font-size: 1.2rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .features ul {
+            list-style-position: inside;
+        }
+
+        .features li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .profile {
+            text-align: center;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #667eea;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #5a67d8;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Добро пожаловать на мой сайт-визитку!</h1>
+            <p class="subtitle">Этот сайт создан для выполнения лабораторной работы по Git</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card features">
+                <h2>Обо мне</h2>
+                <p>Привет! Я студент, изучающий веб-разработку и системы контроля версий.</p>
+                <p>Этот проект демонстрирует:</p>
+                <ul>
+                    <li>Использование Git для контроля версий</li>
+                    <li>Основы HTML и CSS</li>
+                    <li>Работу с удалёнными репозиториями</li>
+                    <li>Процесс создания Pull Request</li>
+                </ul>
+            </div>
+
+            <div class="card profile">
+                <h2>Профиль</h2>
+                <div class="avatar-placeholder">
+                    <!-- Можно добавить реальное изображение -->
+                    <div
+                        style="width: 150px; height: 150px; background: #667eea; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        👨‍💻
+                    </div>
+                </div>
+                <h3>Студент</h3>
+                <p>Веб-разработка и Git</p>
+                <a href="https://github.com" target="_blank" class="button">Мой GitHub</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Информация о проекте</h2>
+            <p><strong>Название проекта:</strong> Лабораторная работа №4</p>
+            <p><strong>Тема:</strong> Работа с системой контроля версий Git</p>
+            <p><strong>Дата создания:</strong> <span id="currentDate"></span></p>
+            <p><strong>Технологии:</strong> HTML5, CSS3, Git</p>
+        </div>
+
+        <footer>
+            <p>&copy;Мой простой сайт. Все права защищены.</p>
+            <p>Этот проект используется для учебных целей.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Добавляем текущую дату
+        const currentDate = new Date().toLocaleDateString('ru-RU', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        document.getElementById('currentDate').textContent = currentDate;
+
+        // Простой пример интерактивности
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'transform 0.3s';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+
+</html>
